@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Temperature Converter</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: #e2e8f0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .converter-card {
+      background: #ffffff;
+      width: 100%;
+      max-width: 420px;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+    }
+
+    h1 {
+      font-size: 1.6rem;
+      text-align: center;
+      margin-bottom: 1.5rem;
+      color: #0f172a;
+    }
+
+    .form-group {
+      margin-bottom: 1.15rem;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+      color: #334155;
+      font-size: 0.95rem;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 0.75rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 1rem;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: #2563eb;
+    }
+
+    button {
+      width: 100%;
+      padding: 0.85rem;
+      background: #2563eb;
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 0.5rem;
+    }
+
+    button:hover {
+      background: #1d4ed8;
+    }
+
+    .error {
+      color: #dc2626;
+      font-size: 0.9rem;
+      margin-top: 0.85rem;
+      text-align: center;
+      font-weight: 500;
+    }
+
+    .results {
+      margin-top: 1.5rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid #e2e8f0;
+    }
+
+    .results.hidden {
+      display: none;
+    }
+
+    .results h2 {
+      font-size: 1.1rem;
+      margin-bottom: 0.75rem;
+      color: #0f172a;
+    }
+
+    .result-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.5rem 0.75rem;
+      background: #f8fafc;
+      border-radius: 6px;
+      margin-bottom: 0.5rem;
+      font-size: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <main class="converter-card">
+    <h1>Temperature Converter</h1>
+
+    <div class="form-group">
+      <label for="tempInput">Enter Temperature Value</label>
+      <input type="text" id="tempInput" placeholder="e.g., 25 or -40" />
+    </div>
+
+    <div class="form-group">
+      <label for="unitSelect">Select Input Unit</label>
+      <select id="unitSelect">
+        <option value="C">Celsius (°C)</option>
+        <option value="F">Fahrenheit (°F)</option>
+        <option value="K">Kelvin (K)</option>
+      </select>
+    </div>
+
+    <button id="convertBtn" type="button">Convert</button>
+
+    <!-- Validation / Error Message -->
+    <p id="errorMsg" class="error" aria-live="polite"></p>
+
+    <!-- Converted Outputs -->
+    <div id="resultBox" class="results hidden">
+      <h2>Converted Values</h2>
+      <div class="result-item"><span>Celsius:</span> <strong id="resC">--</strong></div>
+      <div class="result-item"><span>Fahrenheit:</span> <strong id="resF">--</strong></div>
+      <div class="result-item"><span>Kelvin:</span> <strong id="resK">--</strong></div>
+    </div>
+  </main>
+
+  <script>
+    const tempInput = document.getElementById('tempInput');
+    const unitSelect = document.getElementById('unitSelect');
+    const convertBtn = document.getElementById('convertBtn');
+    const errorMsg = document.getElementById('errorMsg');
+    const resultBox = document.getElementById('resultBox');
+
+    const resC = document.getElementById('resC');
+    const resF = document.getElementById('resF');
+    const resK = document.getElementById('resK');
+
+    convertBtn.addEventListener('click', () => {
+      const rawValue = tempInput.value.trim();
+      const unit = unitSelect.value;
+
+      errorMsg.textContent = '';
+
+      // Validate numeric input
+      if (rawValue === '' || isNaN(rawValue)) {
+        showError('Please enter a valid numeric temperature value.');
+        return;
+      }
+
+      const val = parseFloat(rawValue);
+      let celsius, fahrenheit, kelvin;
+
+      // Convert input to Celsius & check Absolute Zero
+      if (unit === 'C') {
+        if (val < -273.15) {
+          showError('Temperature cannot be below absolute zero (-273.15 °C).');
+          return;
+        }
+        celsius = val;
+      } else if (unit === 'F') {
+        if (val < -459.67) {
+          showError('Temperature cannot be below absolute zero (-459.67 °F).');
+          return;
+        }
+        celsius = (val - 32) * (5 / 9);
+      } else if (unit === 'K') {
+        if (val < 0) {
+          showError('Temperature cannot be below absolute zero (0 K).');
+          return;
+        }
+        celsius = val - 273.15;
+      }
+
+      // Calculate remaining units
+      fahrenheit = (celsius * 9) / 5 + 32;
+      kelvin = celsius + 273.15;
+
+      // Display results
+      resC.textContent = `${celsius.toFixed(2)} °C`;
+      resF.textContent = `${fahrenheit.toFixed(2)} °F`;
+      resK.textContent = `${kelvin.toFixed(2)} K`;
+      resultBox.classList.remove('hidden');
+    });
+
+    function showError(message) {
+      resultBox.classList.add('hidden');
+      errorMsg.textContent = message;
+    }
+  </script>
+</body>
+</html>

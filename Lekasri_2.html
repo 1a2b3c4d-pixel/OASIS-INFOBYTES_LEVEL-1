@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alex Rivera | Web Developer Portfolio</title>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --accent: #38bdf8;
+      --text-main: #f8fafc;
+      --text-sub: #94a3b8;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    /* Smooth Scroll Navigation */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    /* Navigation */
+    nav {
+      position: sticky;
+      top: 0;
+      background: rgba(15, 23, 42, 0.95);
+      padding: 1rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #334155;
+      z-index: 100;
+    }
+
+    nav .brand {
+      font-weight: 700;
+      color: var(--accent);
+      font-size: 1.2rem;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    nav a {
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--accent);
+    }
+
+    section {
+      padding: 4.5rem 5%;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    h2 {
+      font-size: 1.85rem;
+      margin-bottom: 1.5rem;
+      color: var(--accent);
+    }
+
+    /* Profile / Hero Section */
+    .profile-hero {
+      display: flex;
+      align-items: center;
+      gap: 2.5rem;
+      flex-wrap: wrap;
+      padding-top: 5rem;
+    }
+
+    .avatar {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), #6366f1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--bg);
+      flex-shrink: 0;
+    }
+
+    .profile-info h1 {
+      font-size: 2.5rem;
+      line-height: 1.2;
+    }
+
+    .profile-info .role {
+      font-size: 1.2rem;
+      color: var(--accent);
+      margin-top: 0.25rem;
+    }
+
+    /* About Section */
+    .about-text {
+      color: var(--text-sub);
+      font-size: 1.05rem;
+      max-width: 750px;
+    }
+
+    /* Skills Visual Grid */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 1rem;
+    }
+
+    .skill-badge {
+      background: var(--surface);
+      padding: 1rem;
+      text-align: center;
+      border-radius: 6px;
+      font-weight: 600;
+      border: 1px solid #334155;
+    }
+
+    /* Projects Section */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .project-card {
+      background: var(--surface);
+      padding: 1.75rem;
+      border-radius: 8px;
+      border: 1px solid #334155;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .project-card h3 {
+      margin-bottom: 0.5rem;
+    }
+
+    .project-card p {
+      color: var(--text-sub);
+      font-size: 0.95rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .github-link {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .github-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Contact Section */
+    .contact-box {
+      background: var(--surface);
+      padding: 2rem;
+      border-radius: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .social-links a {
+      background: var(--bg);
+      color: var(--text-main);
+      padding: 0.6rem 1.2rem;
+      border-radius: 5px;
+      text-decoration: none;
+      border: 1px solid #334155;
+      transition: border-color 0.2s;
+    }
+
+    .social-links a:hover {
+      border-color: var(--accent);
+    }
+
+    @media (max-width: 600px) {
+      .profile-hero {
+        flex-direction: column;
+        text-align: center;
+      }
+      nav {
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="brand">AR.</div>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <section class="profile-hero">
+    <div class="avatar">AR</div>
+    <div class="profile-info">
+      <h1>Alex Rivera</h1>
+      <p class="role">Frontend Web Developer</p>
+    </div>
+  </section>
+
+  <section id="about">
+    <h2>About Me</h2>
+    <p class="about-text">
+      I am a frontend developer passionate about crafting clean, accessible, and responsive web interfaces. With a background in computer science, I enjoy turning complex problems into intuitive digital experiences. Outside of coding, I love UI design systems and open-source collaboration.
+    </p>
+  </section>
+
+  <section id="skills">
+    <h2>Technical Skills</h2>
+    <div class="skills-grid">
+      <div class="skill-badge">HTML5</div>
+      <div class="skill-badge">CSS3</div>
+      <div class="skill-badge">Flexbox & Grid</div>
+      <div class="skill-badge">JavaScript</div>
+      <div class="skill-badge">Git & GitHub</div>
+      <div class="skill-badge">Responsive Design</div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="projects-grid">
+      <div class="project-card">
+        <div>
+          <h3>TaskMaster Web App</h3>
+          <p>A clean, responsive task management dashboard built with semantic HTML and modern CSS Grid layouts.</p>
+        </div>
+        <a href="https://github.com" target="_blank" class="github-link">View on GitHub &rarr;</a>
+      </div>
+      <div class="project-card">
+        <div>
+          <h3>WeatherNow UI</h3>
+          <p>A minimalist weather forecast interface featuring adaptive cards and mobile-first breakpoints.</p>
+        </div>
+        <a href="https://github.com" target="_blank" class="github-link">View on GitHub &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <div class="contact-box">
+      <div>
+        <p><strong>Alex Rivera</strong></p>
+        <p style="color: var(--text-sub);">alex.rivera@example.com</p>
+      </div>
+      <div class="social-links">
+        <a href="https://github.com" target="_blank">GitHub</a>
+        <a href="https://linkedin.com" target="_blank">LinkedIn</a>
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>
